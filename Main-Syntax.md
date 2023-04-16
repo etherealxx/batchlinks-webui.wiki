@@ -25,3 +25,5 @@
 
 #### Others
 - Other texts will be ignored.
+
+## For other useful syntax see [here](https://github.com/etherealxx/batchlinks-webui/wiki/Additional-Syntax)
