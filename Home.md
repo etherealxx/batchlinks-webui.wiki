@@ -1,0 +1,1 @@
+Welcome to the batchlinks-webui wiki! Here you can find any useful information and guides about this extension.
