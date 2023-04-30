@@ -27,3 +27,30 @@ You can use `@new <hashtagname> <directory>` to make a new usable hashtag and as
 <example model link>
 ```
 This will make a new hashtag `#private`, make it points to _/content/stable-diffusion-webui/outputs_, set `#private` as current directory, then download whatever into it. You can check if the new hashtag is assigned successfully by looking at the hashtag table on the right/bottom of the screen.
+
+### Custom Direct Link Download with `aria2` (`@aria2`)
+If there are other direct links that isn't supported by Batchlinks, you can use `@aria` or `@aria2` custom command to download it. The main syntax is:
+```
+@aria2 {link} {path/hashtag} > {filename} 
+```
+You can change `@aria2` with `@aria`, both works. Both the `path/hashtag` and `filename` is optional. This command was made to avoid hassle writing this:
+```
+aria2c --summary-interval=1 --console-log-level=error -c -x 16 -s 16 -k 1M {link} -d {path} -o {filename}
+```
+There are several ways to use it. Here i use a [20MB download test file](http://212.183.159.230/20MB.zip) as an example.
+```
+@aria2 http://212.183.159.230/20MB.zip
+```
+☝️ This will download the file into the current directory (where the hashtags points to). So if before that line you use `#vae`, it will be downloaded to the vae directory. If there are no hashtags before, it'll be sent to the default `#model` directory. The filename will be the last part of the link (`512MB.zip`).
+```
+@aria2 http://212.183.159.230/20MB.zip #vae
+```
+☝️ This will download the file into where `#vae` points to (which is the vae directory). You can use custom hashtag here as well.
+```
+@aria2 http://212.183.159.230/20MB.zip /content/stable-diffusion-webui 
+```
+☝️ This will download the file into the written path, which is _/content/stable-diffusion-webui_. Make sure it is a folder path, not a file path.
+```
+@aria2 http://212.183.159.230/20MB.zip /content/stable-diffusion-webui > 20megabytes.zip
+```
+☝️ This will download the file into the written path and rename the file into `20megabytes.zip`. Remember to make sure to write the extension too.
